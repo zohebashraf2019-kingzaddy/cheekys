@@ -38,7 +38,7 @@ src/
     api/webhooks/stripe     verified payment webhook (idempotent)
     api/portal              client portal (magic link or ref+token)
     api/admin/*             owner-only state, mutations, uploads, email
-    api/cron/reminders      hourly reminders / follow-ups / daily schedule
+    api/cron/reminders      daily reminders / follow-ups / owner schedule (see "Reminders" below)
     care/[slug]             before-your-appointment & aftercare pages
     admin                   owner dashboard
   components/
@@ -82,6 +82,22 @@ public/images/banners/      the six 3:2 brand banners (WebP)
 - [ ] Privacy Policy & Terms reviewed
 - [ ] Google Search Console + GA IDs (optional)
 - [ ] GlossGenius link (optional, during transition)
+
+## Reminders & Vercel cron
+
+`vercel.json` runs `/api/cron/reminders` **once a day at 15:00 UTC** (7 AM PST / 8 AM PDT), which is
+what Vercel Hobby allows. Set `CRON_SECRET` in Vercel (the endpoint rejects calls without it).
+
+| Email | Works on daily cron? |
+|---|---|
+| Booking confirmation, payment receipt, owner new-booking alert | ✅ Sent immediately when the booking/payment happens — not cron-based |
+| Day-before reminder (24 h) | ✅ Sent the morning before |
+| Follow-up + review request | ✅ Sent the day after |
+| Owner daily schedule | ✅ Each morning |
+| Same-day reminder (2 h before) | ⚠️ Needs an hourly scheduler — enable `.github/workflows/hourly-reminders.yml` (free), upgrade to Vercel Pro and set the cron to `0 * * * *`, or remove "2" from reminder timing in Settings |
+
+In **demo mode** no real reminders run — reminder emails are previewed in /admin → Email Previews.
+All sends are deduplicated, so running the job extra times never double-sends.
 
 ## Notes
 

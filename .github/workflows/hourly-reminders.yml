@@ -1,0 +1,16 @@
+# Optional free hourly scheduler for same-day (e.g. 2-hour) reminders.
+# Vercel Hobby only allows a daily cron, which handles day-before reminders.
+# To enable: add repo secrets SITE_URL (e.g. https://cheekys.vercel.app) and CRON_SECRET
+# (same value as in Vercel), then uncomment the "schedule" block below.
+name: Hourly appointment reminders
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "10 * * * *"
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call reminder endpoint
+        run: |
+          curl -fsS -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.SITE_URL }}/api/cron/reminders"
