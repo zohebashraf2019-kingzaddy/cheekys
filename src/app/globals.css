@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory text-luxe font-sans antialiased; }
+  h1, h2, h3 { @apply font-serif; }
+  ::selection { background: #FF4FA3; color: #fff; }
+  :focus-visible { outline: 2px solid #FF2585; outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-300 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-hot { @apply btn bg-hot text-white shadow-glow hover:bg-neon hover:-translate-y-0.5; }
+  .btn-ghost { @apply btn border border-rosegold/60 text-blush hover:border-neon hover:text-white hover:bg-white/5; }
+  .btn-ghost-dark { @apply btn border border-luxe/20 text-luxe hover:border-hot hover:text-hot bg-white; }
+  .btn-sm { @apply px-4 py-2 text-xs; }
+  .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.35em] text-rosegold; }
+  .card { @apply rounded-3xl bg-white shadow-soft ring-1 ring-blush/70; }
+  .card-dark { @apply rounded-3xl bg-luxe/80 ring-1 ring-white/10 backdrop-blur; }
+  .input { @apply w-full rounded-xl border border-blush bg-white px-4 py-3 text-sm text-luxe placeholder:text-luxe/40 outline-none transition focus:border-hot focus:ring-2 focus:ring-hot/20; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-luxe/70; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-medium transition; }
+  .chip-on { @apply border-hot bg-hot text-white shadow-glow; }
+  .chip-off { @apply border-blush bg-white text-luxe hover:border-hot hover:text-hot; }
+  .chip-off-dark { @apply border-white/15 bg-white/5 text-blush hover:border-neon hover:text-white; }
+  .rose-line { @apply h-px w-24 bg-gradient-to-r from-transparent via-rosegold to-transparent; }
+  .demo-badge { @apply inline-flex items-center gap-1 rounded-full bg-champagne/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8a6237] ring-1 ring-champagne; }
+}
+
+/* Black marble — layered gradients, no image download */
+.marble {
+  background-color: #0B080D;
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 37, 133, 0.16), transparent 60%),
+    radial-gradient(800px 400px at -10% 110%, rgba(217, 160, 139, 0.12), transparent 60%),
+    linear-gradient(115deg, transparent 0 38%, rgba(255, 255, 255, 0.035) 38.3% 38.6%, transparent 39% 100%),
+    linear-gradient(160deg, transparent 0 62%, rgba(255, 255, 255, 0.03) 62.2% 62.4%, transparent 62.8% 100%),
+    linear-gradient(35deg, transparent 0 20%, rgba(230, 194, 154, 0.05) 20.1% 20.3%, transparent 20.6% 100%),
+    linear-gradient(180deg, #0B080D, #151017);
+}
+.blush-bg {
+  background-color: #FFF8FB;
+  background-image: radial-gradient(900px 380px at 100% 0%, rgba(255, 214, 231, 0.75), transparent 60%), radial-gradient(700px 360px at 0% 100%, rgba(230, 194, 154, 0.25), transparent 60%);
+}
+.neon-text { text-shadow: 0 0 18px rgba(255, 37, 133, 0.55), 0 0 2px rgba(255, 79, 163, 0.9); }
+.gold-text { background: linear-gradient(90deg, #D9A08B, #E6C29A, #D9A08B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
